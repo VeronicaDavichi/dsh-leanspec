@@ -161,6 +161,53 @@ dsh --profile web --dump-config
 
 ---
 
+## 🧩 配套 Skills（推荐一起安装）
+
+`dsh-leanspec` 负责在 Web UI 里看、改、存 `specs/`；这 7 个 skill 负责把 Spec **写出来、做出来、验绿、结项**。它们已经放在仓库的 [`skills/`](skills/README.md) 目录里，推荐一起安装：
+
+| Skill | 用途 |
+|---|---|
+| [`leanspec-init`](skills/leanspec-init/SKILL.md) | 一次性初始化工作区：git、`.lean-spec` + 8 模板、`specs/`、`harness/` |
+| [`stack-decision`](skills/stack-decision/SKILL.md) | 按维度确认技术栈（永不自动选择），产出 `stack-decision.md` |
+| [`leanspec-explore`](skills/leanspec-explore/SKILL.md) | 探索模式：只讨论 / 调研，不写应用代码 |
+| [`leanspec-propose`](skills/leanspec-propose/SKILL.md) | 建 Spec：自动识别需求驱动 / 设计驱动 / 缺陷修复 |
+| [`leanspec-apply`](skills/leanspec-apply/SKILL.md) | 按 `tasks.md` 逐项实现，验证后勾选 |
+| [`leanspec-complete`](skills/leanspec-complete/SKILL.md) | 出口门禁：验证点 + harness + e2e / 视觉全绿才允许 complete |
+| [`leanspec-archive`](skills/leanspec-archive/SKILL.md) | 归档已完成 Spec（默认只改 status，不挪目录） |
+
+推荐配合流程：
+
+```text
+/stack-decision → /leanspec-init → /leanspec-explore → /leanspec-propose
+                  → /leanspec-apply → /leanspec-complete → /leanspec-archive
+```
+
+### 安装 Skills
+
+DSH 会自动发现 `~/.dsh/skills/<name>/SKILL.md`（用户级）和 `<项目根>/.dsh/skills/<name>/SKILL.md`（项目级）；目录被监听，放入后无需重启。
+
+**用户级安装（推荐，所有项目可用）** —— 在仓库根目录执行：
+
+```powershell
+# PowerShell
+New-Item -ItemType Directory -Force "$HOME\.dsh\skills" | Out-Null
+Get-ChildItem .\skills -Directory | Copy-Item -Destination "$HOME\.dsh\skills" -Recurse -Force
+```
+
+```bash
+# WSL / bash
+mkdir -p ~/.dsh/skills
+cp -r skills/leanspec-* skills/stack-decision ~/.dsh/skills/
+```
+
+没有仓库副本时，先 `git clone https://github.com/VeronicaDavichi/dsh-leanspec.git`，再在克隆目录里执行上面的命令。
+
+只对单个项目生效：把 `skills/` 下的 7 个目录复制到该项目根的 `.dsh/skills/`。`leanspec-init` 的 `SKILL.md` 命令示例按用户级路径编写，项目级安装时请相应替换路径（脚本会优先按自身目录查找模板与 `harness/` 资产）。
+
+完整清单见 [`skills/README.md`](skills/README.md)。
+
+---
+
 ## 🗑️ 卸载
 
 ```sh

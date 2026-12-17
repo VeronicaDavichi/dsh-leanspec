@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Companion skills
+
+- Added the 7 companion skills under `skills/`: `leanspec-init`, `stack-decision`,
+  `leanspec-explore`, `leanspec-propose`, `leanspec-apply`, `leanspec-complete`,
+  and `leanspec-archive`.
+- README now recommends installing them alongside the plugin, with the
+  `stack-decision → init → explore → propose → apply → complete → archive`
+  workflow and copy commands.
+
 ## 0.2.2 (2026-11-27)
 
 ### Resizable popover (specs/010)
