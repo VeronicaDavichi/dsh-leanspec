@@ -693,17 +693,31 @@ export const LEANSPEC_STYLES = `
 }
 `
 
-let inserted = false
+/** DOM id of the single stylesheet this plugin keeps in the document head. */
+export const LEANSPEC_STYLE_ID = 'dsh-leanspec-styles'
 
+/**
+ * Make the host document carry this build's stylesheet.
+ *
+ * Must stay correct across module reloads. A hot plugin update replaces the
+ * client JS while the previous version's style#dsh-leanspec-styles element
+ * stays in the document. Skipping an existing node (or trusting a module-level
+ * "already inserted" flag) keeps serving the old CSS: the 0.2.2 resize handle
+ * is in the DOM but matches no rules, so it renders with zero size and cannot
+ * be grabbed until a full application reload (found live, 2026-12-31).
+ *
+ * Re-read the node every time, refresh its text when this build's stylesheet
+ * differs, and avoid the DOM write only when it already matches.
+ */
 export function ensureLeanspecStyles(): void {
-  if (inserted || typeof document === 'undefined') return
-  if (document.getElementById('dsh-leanspec-styles')) {
-    inserted = true
+  if (typeof document === 'undefined') return
+  const existing = document.getElementById(LEANSPEC_STYLE_ID)
+  if (existing !== null) {
+    if (existing.textContent !== LEANSPEC_STYLES) existing.textContent = LEANSPEC_STYLES
     return
   }
   const style = document.createElement('style')
-  style.id = 'dsh-leanspec-styles'
+  style.id = LEANSPEC_STYLE_ID
   style.textContent = LEANSPEC_STYLES
   document.head.appendChild(style)
-  inserted = true
 }

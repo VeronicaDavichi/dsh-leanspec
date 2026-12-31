@@ -66,12 +66,16 @@
   - 内容：拖动宽高、双击复位、重开浏览器尺寸仍在、换会话尺寸不变
   - 验证：用户在真实宿主里确认
 
+- [x] T3.4 热更新样式刷新回归（2026-12-31）
+  - 内容：`ensureLeanspecStyles()` 检测并原地刷新旧版 `<style id="dsh-leanspec-styles">`，避免热更新后新规则不生效
+  - 验证：`node --test test/style-injection.test.ts` + DSH 0.4.0-rc.2 实机 0.2.0 → 0.2.2 热更新验证
+
 ---
 
 ## 完成清单
 
-- [ ] `pnpm build` exit 0
-- [ ] `pnpm typecheck` exit 0
-- [ ] `pnpm test` 全绿（无 fail）
-- [ ] `git diff --check` 干净
-- [ ] README / CHANGELOG 记录本次变更
+- [x] `pnpm build` exit 0
+- [x] `pnpm typecheck` exit 0
+- [x] `pnpm test` 全绿（无 fail）
+- [x] `git diff --check` 干净
+- [x] README / CHANGELOG 记录本次变更

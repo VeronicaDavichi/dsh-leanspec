@@ -117,6 +117,8 @@ WAI-ARIA **没有二维 resize handle 的角色**：`separator` 只表达一条�
 - CSS 的 `min()` 仍然兜底视口：存储值再大也不会越界（REQ-2.4）。
 - 手柄：右下角 16×16 透明热区，`cursor: nwse-resize`，`touch-action: none`，一条 `linear-gradient` 斜线作视觉提示，颜色用主题 token；`:focus-visible` 画一圈 outline。
 
+> **热更新约束（2026-12-31 补）**：样式通过 `ensureLeanspecStyles()` 注入 head，必须按内容刷新已存在的 `#dsh-leanspec-styles`。Client 模块升级会热替换 JS 但不会清掉旧 `<style>`；若只判断「节点已存在就返回」，旧版 CSS 会继续生效，新版本新增的手柄规则与尺寸变量都会缺席（实机现象：手柄在 DOM 里但为 0 尺寸，无法拉框）。详见 README「热更新回归修复」。
+
 ---
 
 ## 6. 组件边界

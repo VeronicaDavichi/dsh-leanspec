@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Fixes
+
+- Refresh an existing `#dsh-leanspec-styles` stylesheet when the client module is
+  hot-replaced (for example 0.2.0 → 0.2.2). The old stylesheet stayed in the
+  document, so the new popover resize handle matched no CSS rule and could not
+  be seen or grabbed until a full app reload.
+
 ### Companion skills
 
 - Added the 7 companion skills under `skills/`: `leanspec-init`, `stack-decision`,
